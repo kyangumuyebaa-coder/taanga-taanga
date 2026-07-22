@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Taanga-Taanga Publishers Limited | Zambian Language Books",
   description: "Discover and explore books written in Zambia's local languages — Kiikaonde, Tonga, and more. Preserving culture through literature.",
   icons: {
-    icon: "/logo.png",
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: "/logo.png",
   },
   openGraph: {
