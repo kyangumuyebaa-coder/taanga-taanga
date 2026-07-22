@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase-admin';
+import { requireAdmin } from '@/lib/admin-auth';
 
 export async function GET() {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const booksCountSnapshot = await adminDb.collection('books').count().get();
     const authorsCountSnapshot = await adminDb.collection('authors').count().get();

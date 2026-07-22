@@ -17,8 +17,11 @@ async function seed() {
   console.log('Starting Firebase Seeding...');
 
   // 1. Seed Admin User
-  const email = process.env.ADMIN_SEED_EMAIL || 'admin@taanga-taanga.com';
-  const password = process.env.ADMIN_SEED_PASSWORD || 'taanga2024admin';
+  const email = process.env.ADMIN_SEED_EMAIL;
+  const password = process.env.ADMIN_SEED_PASSWORD;
+  if (!email || !password) {
+    throw new Error('ADMIN_SEED_EMAIL and ADMIN_SEED_PASSWORD must be set');
+  }
   let adminUid = '';
 
   try {

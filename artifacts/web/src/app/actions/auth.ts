@@ -21,12 +21,22 @@ export async function loginWithEmailAndPassword(prevState: any, formData: FormDa
     const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
 
     if (isPlaceholder) {
-      if (email === "admin@taanga-taanga.com" && password === "taanga2024admin") {
+      if (process.env.NODE_ENV === "production") {
+        return { error: "Authentication is not configured" };
+      }
+
+      const mockEmail = process.env.MOCK_ADMIN_EMAIL;
+      const mockPassword = process.env.MOCK_ADMIN_PASSWORD;
+      if (!mockEmail || !mockPassword) {
+        return { error: "Mock authentication is not configured" };
+      }
+
+      if (email === mockEmail && password === mockPassword) {
         const cookieStore = await cookies();
         cookieStore.set("tt_session", "mock-session-cookie", {
           maxAge: expiresIn / 1000,
           httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
+          secure: false,
           path: "/",
         });
         return { success: true };

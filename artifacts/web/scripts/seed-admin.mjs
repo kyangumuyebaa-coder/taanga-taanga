@@ -10,8 +10,11 @@ initializeApp({
 });
 
 async function seed() {
-  const email = process.env.ADMIN_EMAIL || 'admin@taanga-taanga.com';
-  const password = process.env.ADMIN_PASSWORD || 'taanga2024admin';
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set');
+  }
   try {
     const userRecord = await getAuth().createUser({
       email,

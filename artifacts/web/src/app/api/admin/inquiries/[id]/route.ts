@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase-admin';
+import { requireAdmin } from '@/lib/admin-auth';
 
 export async function PATCH(request: Request, props: { params: Promise<{ id: string }> }) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const params = await props.params;
     const { id } = params;
@@ -17,6 +21,9 @@ export async function PATCH(request: Request, props: { params: Promise<{ id: str
 }
 
 export async function DELETE(request: Request, props: { params: Promise<{ id: string }> }) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const params = await props.params;
     const { id } = params;
